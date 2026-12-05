@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>M³ Cart</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+
+
+
+<body class="cart-page">
+
+
+
+<div class="cart-bg"></div>
+
+
+
+
+
+
+
+<header>
+
+
+<div class="logo">
+
+M³ Cart
+
+</div>
+
+
+<nav>
+
+
+<a href="home.html">
+
+Home
+
+</a>
+
+
+<a href="menu.html">Menu</a>
+<a href="profile.html">My Profile</a>
+</nav>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+
+<div class="cart-box">
+
+
+<h1>
+
+Your Order
+
+</h1>
+
+
+
+
+
+<div id="cartItems">
+
+</div>
+
+
+
+
+
+
+<div id="cartSummary" class="cart-summary"></div>
+<input id="couponCode" placeholder="Coupon code (try M3WELCOME)" /> <button type="button" onclick="applyCoupon()">Apply Coupon</button>
+<p id="couponMessage" class="small-note"></p>
+<h2>
+
+Total Amount :
+
+₹<span id="totalAmount">0</span>
+
+</h2>
+
+
+
+
+
+
+
+
+
+<div class="order-options">
+
+
+<h2>
+
+Select Order Type
+
+</h2>
+
+
+
+<button onclick="showOnline()">
+
+Online Order
+
+</button>
+
+
+
+
+<button onclick="showOffline()">
+
+Offline Order
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ONLINE -->
+
+
+
+<div class="form-box" id="onlineForm">
+
+
+<h2>
+
+Online Delivery Details
+
+</h2>
+
+
+
+<input id="customerName" placeholder="Your Name" required>
+
+
+
+<input id="location" placeholder="Delivery Address" required>
+
+
+
+<input id="phone" type="tel" placeholder="Phone Number" required>
+
+
+
+
+
+<section class="payment-panel" aria-labelledby="paymentTitle">
+  <div class="payment-heading">
+    <h3 id="paymentTitle">Choose Payment Method</h3>
+    <p>Secure checkout · Select how you would like to pay</p>
+  </div>
+  <div class="payment-methods">
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="UPI" checked onchange="updatePaymentFields()">
+      <span class="payment-icon">▦</span><span><strong>UPI</strong><small>GPay · PhonePe · Paytm</small></span>
+    </label>
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="Card" onchange="updatePaymentFields()">
+      <span class="payment-icon">▣</span><span><strong>Credit / Debit Card</strong><small>Visa · Mastercard · RuPay</small></span>
+    </label>
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="Cash on Delivery" onchange="updatePaymentFields()">
+      <span class="payment-icon">₹</span><span><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></span>
+    </label>
+  </div>
+  <div id="upiFields" class="payment-detail">
+    <h4>Scan QR or pay using UPI</h4>
+    <div class="upi-qr-wrap"><div id="upiQr" aria-label="UPI payment QR code"></div><small id="upiQrHint">QR will be generated using the configured restaurant UPI ID.</small></div>
+    <div class="upi-info">
+      <p><strong>UPI ID:</strong> <span id="restaurantUpiText">restaurant@upi</span></p>
+      <p><strong>Payment number:</strong> <span id="restaurantPhoneText">+91 XXXXXXXXXX</span></p>
+      <p><strong>Amount:</strong> ₹<span id="upiAmount">0</span></p>
+    </div>
+    <a id="upiPayLink" class="upi-pay-link" href="#">Open UPI App</a>
+    <label for="upiId">Your UPI ID (optional reference)</label>
+    <input id="upiId" type="text" placeholder="yourname@bank" autocomplete="off">
+    <button type="button" onclick="markUpiPaymentSubmitted()">I Have Completed Payment</button>
+    <small id="upiPaymentNote">Demo mode: payment is not verified automatically. Configure a payment gateway for real payments.</small>
+  </div>
+  <div id="cardFields" class="payment-detail" hidden>
+    <h4>Secure Debit / Credit Card Payment</h4>
+    <p>Continue to the payment gateway's secure checkout to enter your card number, expiry date and CVV. M³ Restaurant will not collect or store sensitive card details.</p>
+    <button type="button" onclick="startCardPayment()">Continue to Secure Card Payment</button>
+    <small id="cardPaymentNote">Demo mode: configure Razorpay credentials and server-side order verification to accept real payments.</small>
+  </div>
+  <div id="codFields" class="payment-detail" hidden>
+    <p>Keep the order total ready and pay the delivery partner in cash.</p>
+  </div>
+  <p class="payment-security">🔒 Your checkout is a demonstration. Connect a payment gateway such as Razorpay or Stripe to accept real payments.</p>
+</section>
+
+
+
+
+<button onclick="placeOnlineOrder()">
+
+Confirm Order
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- OFFLINE -->
+
+
+
+<div class="form-box" id="offlineForm">
+
+
+<h2>
+
+Restaurant Table Booking
+
+</h2>
+
+
+
+
+<input id="bookingName" placeholder="Your Name" required>
+<input id="bookingPhone" type="tel" placeholder="Phone Number" required>
+<label class="booking-label" for="bookingDate">Choose Reservation Date</label>
+<input id="bookingDate" type="date" required>
+
+<label class="booking-label" for="bookingTime">Choose Reservation Time</label>
+<input id="bookingTime" type="time" min="11:00" max="22:00" required>
+
+<label class="booking-label" for="guestCount">Number of Guests</label>
+<input id="guestCount" type="number" min="1" max="20" placeholder="Example: 4 guests" required>
+<small class="booking-hint">Hint: You can reserve for 1–20 guests.</small>
+
+
+
+
+
+
+<button onclick="placeOfflineOrder()">
+
+Confirm Order
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SUCCESS -->
+
+
+
+<div class="success-box" id="successBox">
+
+
+
+<h1>
+
+🎉 Order Successful
+
+</h1>
+
+
+
+<p id="successMessage">Your order has been received.</p><p id="orderReference"></p><a id="whatsappOrder" target="_blank" rel="noopener">Send order on WhatsApp</a>
+
+
+
+<h3>
+
+Explore M³ Restaurant
+
+</h3>
+
+
+
+<button onclick="historyExplore()">
+
+Our House History
+
+</button>
+
+
+
+
+<button onclick="recipeExplore()">
+
+Recipes & Cooking Videos
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<button class="back-btn" onclick="goBack()">
+
+
+⬅ Back
+
+
+</button>
+
+
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>\n<script src="script.js"></script>
+
+
+
+</body>
+
+
+</html>

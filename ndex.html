@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260701-03-7ea5fa3"}');</script><script src="/_sdk/e4192b04afde3ce7.telemetry_sdk.js" integrity="sha512-4eZpyKBd3YJnsIPrIpaBqo7QT5UZ6+KSFXkSu1IQiB7jKM8y67ChRhZ5Yh6JfuOJCbPdISiNcS6nLKZzIMG1uQ=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M3 Restaurant</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+        :root { --vh: 1vh; }
+        body { font-family: 'DM Sans', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .gallery-img { transition: transform 0.3s; }
+        .gallery-img:hover { transform: scale(1.05); }
+        .fade-in { animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .cat-tab.active { background: #b91c1c; color: white; }
+    </style>
+  <script src="/_sdk/48bf7c4c70d0d03c.data_sdk.js" type="text/javascript" integrity="sha512-e/yrQJz+prdXXt4yUvxXhl1WBGu3BRkP8X0fipGXI5gqiFClI7wI6K3TQnD7d63vx+BVhwzIvY6r8OrpX7lXJA=="></script>
+  <script src="/_sdk/5d8c692e132d2125.resizing_sdk.js" type="text/javascript" integrity="sha512-/Du3Fqe12kKsCd3BrbaNQEPtMxQi9S5hbJhnTf09AAilpqYsGa4N0rnimSX1Ui4dwNElKlen6VlI+E1n/NEfrA=="></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full min-h-screen bg-zinc-900 text-white">
+  <!-- LANDING -->
+  <section id="page-landing" class="page active">
+   <div class="relative w-full flex items-center justify-center" style="height:calc(100 * min(var(--vh,1vh),1vh))">
+    <img data-template-id="hero-bg" class="canva-image absolute inset-0 w-full h-full object-cover opacity-40" loading="lazy">
+    <div class="relative text-center z-10 fade-in">
+     <h1 data-template-id="landing-title" class="canva-text font-display text-8xl md:text-9xl font-black tracking-tight"></h1>
+     <p data-template-id="landing-tagline" class="canva-text mt-4 text-lg md:text-xl tracking-widest uppercase opacity-80"></p><button data-template-id="landing-btn" class="canva-button mt-10 px-8 py-4 text-lg font-semibold rounded-full transition hover:scale-105" onclick="navigate('home')"></button>
+    </div>
+   </div>
+  </section><!-- HOME -->
+  <section id="page-home" class="page">
+   <div class="pt-20 pb-32 px-4 max-w-4xl mx-auto fade-in">
+    <h2 data-template-id="home-title" class="canva-text font-display text-4xl text-center font-bold mb-12"></h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+     <button onclick="navigate('home')" class="bg-zinc-800 hover:bg-zinc-700 rounded-xl p-6 text-center transition"><i data-lucide="home" class="mx-auto mb-2"></i><span class="text-sm font-medium">Home</span></button> <button onclick="navigate('menu')" class="bg-zinc-800 hover:bg-zinc-700 rounded-xl p-6 text-center transition"><i data-lucide="utensils" class="mx-auto mb-2"></i><span class="text-sm font-medium">Menu</span></button> <button onclick="navigate('gallery')" class="bg-zinc-800 hover:bg-zinc-700 rounded-xl p-6 text-center transition"><i data-lucide="image" class="mx-auto mb-2"></i><span class="text-sm font-medium">Gallery</span></button> <button onclick="navigate('cart')" class="bg-zinc-800 hover:bg-zinc-700 rounded-xl p-6 text-center transition"><i data-lucide="shopping-cart" class="mx-auto mb-2"></i><span class="text-sm font-medium">Cart</span></button>
+    </div>
+   </div>
+   <div class="fixed bottom-4 left-4"><button onclick="history.back()" class="bg-zinc-700 hover:bg-zinc-600 px-4 py-2 rounded-lg text-sm"><i data-lucide="arrow-left" class="inline w-4 h-4 mr-1"></i>Back</button>
+   </div>
+   <div class="fixed bottom-4 right-4 flex gap-2">
+    <button onclick="navigate('contact')" class="bg-zinc-700 hover:bg-zinc-600 px-3 py-2 rounded-lg text-sm">Contact</button> <button onclick="navigate('about')" class="bg-zinc-700 hover:bg-zinc-600 px-3 py-2 rounded-lg text-sm">About</button> <button onclick="navigate('feedback')" class="bg-zinc-700 hover:bg-zinc-600 px-3 py-2 rounded-lg text-sm">Feedback</button>
+   </div>
+  </section><!-- MENU -->
+  <section id="page-menu" class="page">
+   <div class="pt-6 pb-32 px-4 max-w-6xl mx-auto fade-in">
+    <h2 data-template-id="menu-title" class="canva-text font-display text-3xl text-center font-bold mb-6"></h2>
+    <div id="cat-tabs" class="flex flex-wrap justify-center gap-2 mb-6">
+     <button class="cat-tab active px-4 py-2 rounded-full text-sm font-medium bg-zinc-700" onclick="showCat(0)">Starters</button> <button class="cat-tab px-4 py-2 rounded-full text-sm font-medium bg-zinc-700" onclick="showCat(1)">Main Course</button> <button class="cat-tab px-4 py-2 rounded-full text-sm font-medium bg-zinc-700" onclick="showCat(2)">Desserts</button> <button class="cat-tab px-4 py-2 rounded-full text-sm font-medium bg-zinc-700" onclick="showCat(3)">Beverages</button> <button class="cat-tab px-4 py-2 rounded-full text-sm font-medium bg-zinc-700" onclick="showCat(4)">Bar Drinks</button>
+    </div>
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+   </div>
+  </section><!-- CART -->
+  <section id="page-cart" class="page">
+   <div class="pt-6 pb-32 px-4 max-w-3xl mx-auto fade-in">
+    <h2 data-template-id="cart-title" class="canva-text font-display text-3xl text-center font-bold mb-6"></h2>
+    <div id="cart-items"></div>
+    <div id="cart-empty" class="text-center text-zinc-400 py-12">
+     Your cart is empty
+    </div>
+    <div id="cart-billing" class="hidden mt-6 bg-zinc-800 rounded-xl p-6">
+     <div class="flex justify-between mb-2"><span>Subtotal</span><span id="bill-subtotal">₹0</span>
+     </div>
+     <div class="flex justify-between mb-2"><span>GST (5%)</span><span id="bill-gst">₹0</span>
+     </div>
+     <div class="flex justify-between text-xl font-bold border-t border-zinc-600 pt-2"><span>Total</span><span id="bill-total" class="text-green-400">₹0</span>
+     </div>
+     <div class="mt-6">
+      <label class="block text-sm mb-1">Order Type</label> <select id="order-type" class="w-full bg-zinc-700 rounded px-3 py-2 mb-3" onchange="toggleOrderField()"> <option value="dine">Dine-in (Table Number)</option> <option value="delivery">Online Delivery (Address)</option> </select> <input id="order-detail" class="w-full bg-zinc-700 rounded px-3 py-2 mb-4" placeholder="Table Number"> <label class="block text-sm mb-1">Payment</label> <select id="payment-method" class="w-full bg-zinc-700 rounded px-3 py-2 mb-3"> <option value="upi">UPI</option> <option value="cod">Cash on Delivery</option> </select>
+      <div id="upi-info" class="bg-zinc-700 rounded p-4 mb-4 text-center">
+       <p class="text-sm mb-2">UPI ID: <strong>m3restaurant@upi</strong></p>
+       <div class="w-32 h-32 mx-auto bg-zinc-600 rounded flex items-center justify-center text-xs text-zinc-400">
+        QR Code
+       </div>
+      </div><button onclick="placeOrder()" class="w-full bg-red-700 hover:bg-red-600 py-3 rounded-lg font-semibold text-lg transition">I Have Paid – Place Order</button>
+     </div>
+    </div>
+    <div id="order-success" class="hidden text-center py-12">
+     <i data-lucide="check-circle" class="mx-auto w-16 h-16 text-green-400 mb-4"></i>
+     <h3 class="text-2xl font-bold mb-2">Order Placed Successfully!</h3>
+     <p id="order-id-display" class="text-zinc-400 mb-1"></p>
+     <p class="text-zinc-400">Estimated delivery: 15–25 minutes</p><button onclick="navigate('home')" class="mt-6 px-6 py-2 bg-zinc-700 rounded-lg">Back to Home</button>
+    </div>
+   </div>
+  </section><!-- GALLERY -->
+  <section id="page-gallery" class="page">
+   <div class="pt-6 pb-32 px-4 max-w-6xl mx-auto fade-in">
+    <h2 data-template-id="gallery-title" class="canva-text font-display text-3xl text-center font-bold mb-8"></h2>
+    <h3 class="text-xl font-semibold mb-3 text-red-400">Special Dishes</h3>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
+     <img data-template-id="gal-food-1" class="canva-image gallery-img w-full h-48 object-cover rounded-lg" loading="lazy"> <img data-template-id="gal-food-2" class="canva-image gallery-img w-full h-48 object-cover rounded-lg" loading="lazy"> <img data-template-id="gal-food-3" class="canva-image gallery-img w-full h-48 object-cover rounded-lg" loading="lazy">
+    </div>
+    <h3 class="text-xl font-semibold mb-3 text-red-400">Our Restaurant</h3>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
+     <img data-template-id="gal-int-1" class="canva-image gallery-img w-full h-48 object-cover rounded-lg" loading="lazy"> <img data-template-id="gal-int-2" class="canva-image gallery-img w-full h-48 object-cover rounded-lg" loading="lazy"> <img data-template-id="gal-int-3" class="canva-image gallery-img w-full h-48 object-cover rounded-lg" loading="lazy">
+    </div>
+   </div>
+  </section><!-- ABOUT -->
+  <section id="page-about" class="page">
+   <div class="pt-6 pb-32 px-4 max-w-3xl mx-auto fade-in">
+    <h2 data-template-id="about-title" class="canva-text font-display text-3xl text-center font-bold mb-6"></h2>
+    <div class="bg-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed">
+     <p data-template-id="about-p1" class="canva-text"></p>
+     <p data-template-id="about-p2" class="canva-text"></p>
+     <p data-template-id="about-p3" class="canva-text"></p>
+    </div>
+   </div>
+  </section><!-- CONTACT -->
+  <section id="page-contact" class="page">
+   <div class="pt-6 pb-32 px-4 max-w-md mx-auto fade-in">
+    <h2 data-template-id="contact-title" class="canva-text font-display text-3xl text-center font-bold mb-6"></h2>
+    <div class="bg-zinc-800 rounded-xl p-6 space-y-4">
+     <div class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-red-400"></i><span data-template-id="contact-phone" class="canva-text"></span>
+     </div>
+     <div class="flex items-center gap-3"><i data-lucide="mail" class="w-5 h-5 text-red-400"></i><span data-template-id="contact-email" class="canva-text"></span>
+     </div>
+     <div class="flex items-center gap-3"><i data-lucide="phone-call" class="w-5 h-5 text-red-400"></i><span data-template-id="contact-landline" class="canva-text"></span>
+     </div>
+    </div>
+   </div>
+  </section><!-- FEEDBACK -->
+  <section id="page-feedback" class="page">
+   <div class="pt-6 pb-32 px-4 max-w-md mx-auto fade-in">
+    <h2 data-template-id="feedback-title" class="canva-text font-display text-3xl text-center font-bold mb-6"></h2>
+    <form id="feedback-form" class="bg-zinc-800 rounded-xl p-6" onsubmit="submitFeedback(event)">
+     <label for="fb-text" class="block text-sm mb-2">Your Feedback</label> <textarea id="fb-text" rows="5" class="w-full bg-zinc-700 rounded-lg p-3 mb-4 resize-none" placeholder="Tell us about your experience..."></textarea> <button type="submit" class="w-full bg-red-700 hover:bg-red-600 py-3 rounded-lg font-semibold transition">Submit Feedback</button>
+    </form>
+    <div id="fb-success" class="hidden text-center py-12">
+     <i data-lucide="heart" class="mx-auto w-12 h-12 text-red-400 mb-3"></i>
+     <p class="text-xl font-semibold">Thank you for your feedback!</p>
+     <p class="text-zinc-400 mt-2">Redirecting to home...</p>
+    </div>
+   </div>
+  </section><!-- NAV BAR (shown on all pages except landing) -->
+  <nav id="main-nav" class="hidden fixed top-0 left-0 right-0 bg-zinc-900/95 backdrop-blur border-b border-zinc-800 z-50">
+   <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+    <span class="font-display text-xl font-bold text-red-400 cursor-pointer" onclick="navigate('home')">M³</span>
+    <div class="flex gap-4 text-sm">
+     <button onclick="navigate('home')" class="hover:text-red-400 transition">Home</button> <button onclick="navigate('menu')" class="hover:text-red-400 transition">Menu</button> <button onclick="navigate('gallery')" class="hover:text-red-400 transition">Gallery</button> <button onclick="navigate('cart')" class="hover:text-red-400 transition relative">Cart<span id="cart-badge" class="hidden absolute -top-1 -right-3 bg-red-600 text-xs w-4 h-4 rounded-full flex items-center justify-center"></span></button>
+    </div>
+   </div>
+  </nav>
+  <script src="/_sdk/7395a30b3453963f.editing_sdk.js" integrity="sha512-anMP2CGgmjTrBjYYA5HoQqgmlvkMVGOwa7Tbl+RkQuzxCegwznSoyZd4OdabUjysA29ZAREErXKS4mFM1f45bQ=="></script>
+  <script>
+// Menu Data
+const menuData = [
+  // Starters
+  [
+    {name:"Paneer Tikka",price:220,desc:"Grilled cottage cheese with spices"},
+    {name:"Chicken 65",price:260,desc:"Spicy deep-fried chicken"},
+    {name:"Veg Spring Rolls",price:180,desc:"Crispy rolls with veggie filling"},
+    {name:"Fish Fingers",price:280,desc:"Golden fried fish strips"},
+    {name:"Mushroom Manchurian",price:200,desc:"Indo-Chinese mushroom balls"},
+    {name:"Hara Bhara Kebab",price:190,desc:"Spinach and pea patties"},
+    {name:"Chicken Lollipop",price:270,desc:"Drumettes with spicy glaze"},
+    {name:"Aloo Tikki",price:150,desc:"Crispy potato cutlets"},
+    {name:"Prawn Tempura",price:320,desc:"Light battered prawns"},
+    {name:"Corn Cheese Balls",price:180,desc:"Cheesy corn fritters"},
+    {name:"Dahi Kebab",price:190,desc:"Creamy yogurt-based kebab"},
+    {name:"Mutton Seekh Kebab",price:300,desc:"Minced mutton on skewers"},
+    {name:"Papdi Chaat",price:140,desc:"Crispy wafers with chutneys"},
+    {name:"Gobi Manchurian",price:190,desc:"Cauliflower in tangy sauce"},
+    {name:"Tandoori Mushroom",price:210,desc:"Smoky grilled mushrooms"}
+  ],
+  // Main Course
+  [
+    {name:"Butter Chicken",price:350,desc:"Creamy tomato curry with chicken"},
+    {name:"Hyderabadi Biryani",price:320,desc:"Fragrant basmati with spiced meat"},
+    {name:"Paneer Butter Masala",price:280,desc:"Rich paneer in creamy gravy"},
+    {name:"Dal Makhani",price:240,desc:"Slow-cooked black lentils"},
+    {name:"Mutton Rogan Josh",price:380,desc:"Kashmiri-style lamb curry"},
+    {name:"Chicken Tikka Masala",price:340,desc:"Grilled chicken in spiced gravy"},
+    {name:"Veg Pulao",price:220,desc:"Aromatic rice with vegetables"},
+    {name:"Fish Curry",price:320,desc:"Coastal-style fish in coconut gravy"},
+    {name:"Chole Bhature",price:200,desc:"Chickpea curry with fried bread"},
+    {name:"Egg Curry",price:220,desc:"Boiled eggs in onion-tomato gravy"},
+    {name:"Palak Paneer",price:260,desc:"Cottage cheese in spinach puree"},
+    {name:"Chicken Fried Rice",price:250,desc:"Wok-tossed rice with chicken"},
+    {name:"Prawn Masala",price:360,desc:"Spicy prawn curry"},
+    {name:"Jeera Rice",price:160,desc:"Cumin-tempered basmati"},
+    {name:"Naan Basket",price:120,desc:"Assorted Indian breads"}
+  ],
+  // Desserts
+  [
+    {name:"Gulab Jamun",price:120,desc:"Fried dough in sugar syrup"},
+    {name:"Ras Malai",price:140,desc:"Soft paneer in sweetened milk"},
+    {name:"Brownie Sundae",price:180,desc:"Warm brownie with ice cream"},
+    {name:"Kheer",price:130,desc:"Creamy rice pudding"},
+    {name:"Gajar Halwa",price:150,desc:"Carrot pudding with nuts"},
+    {name:"Ice Cream (2 scoops)",price:120,desc:"Choose your flavour"},
+    {name:"Jalebi",price:100,desc:"Crispy spiral sweets"},
+    {name:"Moong Dal Halwa",price:160,desc:"Rich lentil dessert"},
+    {name:"Phirni",price:130,desc:"Ground rice pudding"},
+    {name:"Kulfi",price:110,desc:"Traditional Indian ice cream"},
+    {name:"Fruit Custard",price:140,desc:"Creamy custard with fruits"},
+    {name:"Tiramisu",price:200,desc:"Italian coffee layered dessert"},
+    {name:"Shahi Tukda",price:150,desc:"Bread pudding royal style"},
+    {name:"Mango Mousse",price:160,desc:"Light mango dessert"},
+    {name:"Chocolate Lava Cake",price:190,desc:"Molten center chocolate cake"}
+  ],
+  // Beverages
+  [
+    {name:"Masala Chai",price:60,desc:"Spiced Indian tea"},
+    {name:"Cold Coffee",price:120,desc:"Blended iced coffee"},
+    {name:"Mango Lassi",price:100,desc:"Yogurt-based mango drink"},
+    {name:"Fresh Lime Soda",price:80,desc:"Sweet or salty"},
+    {name:"Coca Cola",price:60,desc:"Classic cola 330ml"},
+    {name:"Buttermilk",price:70,desc:"Spiced churned yogurt"},
+    {name:"Watermelon Juice",price:90,desc:"Fresh pressed"},
+    {name:"Filter Coffee",price:80,desc:"South Indian style"},
+    {name:"Green Tea",price:70,desc:"Antioxidant-rich brew"},
+    {name:"Oreo Shake",price:140,desc:"Creamy Oreo milkshake"},
+    {name:"Mojito (Virgin)",price:130,desc:"Mint lime refresher"},
+    {name:"Hot Chocolate",price:120,desc:"Rich cocoa drink"},
+    {name:"Pineapple Juice",price:90,desc:"Freshly squeezed"},
+    {name:"Rose Sharbat",price:70,desc:"Sweet rose-flavored cooler"},
+    {name:"Sprite",price:60,desc:"Lemon-lime soda 330ml"}
+  ],
+  // Bar Drinks
+  [
+    {name:"Old Fashioned",price:350,desc:"Whiskey, sugar, bitters, orange"},
+    {name:"Margarita",price:320,desc:"Tequila, lime, triple sec"},
+    {name:"Mojito",price:300,desc:"Rum, mint, lime, soda"},
+    {name:"Cosmopolitan",price:340,desc:"Vodka, cranberry, triple sec"},
+    {name:"Daiquiri",price:310,desc:"Rum, lime juice, simple syrup"},
+    {name:"Pina Colada",price:360,desc:"Rum, coconut cream, pineapple"},
+    {name:"Manhattan",price:380,desc:"Whiskey, vermouth, bitters"},
+    {name:"Martini",price:370,desc:"Gin or vodka, vermouth"},
+    {name:"Long Island Iced Tea",price:450,desc:"Mixed spirits with cola"},
+    {name:"Sangria",price:280,desc:"Wine with fruits and spices"},
+    {name:"Negroni",price:360,desc:"Gin, Campari, sweet vermouth"},
+    {name:"Margarita (Frozen)",price:340,desc:"Icy tequila blend"},
+    {name:"Caipirinha",price:330,desc:"Cachaça, lime, sugar"},
+    {name:"Sex on the Beach",price:340,desc:"Vodka, peach schnapps, cranberry"},
+    {name:"Beer (Local)",price:200,desc:"Kingfisher or similar - 330ml"}
+  ]
+];
+
+let cart = JSON.parse(localStorage.getItem('m3cart') || '[]');
+
+function saveCart() { localStorage.setItem('m3cart', JSON.stringify(cart)); updateBadge(); }
+function updateBadge() {
+    const b = document.getElementById('cart-badge');
+    const count = cart.reduce((s,i)=>s+i.qty,0);
+    if(count>0){b.classList.remove('hidden');b.textContent=count;}else{b.classList.add('hidden');}
+}
+
+function navigate(page) {
+    location.hash = page;
+}
+
+function showPage(page) {
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const el = document.getElementById('page-'+page);
+    if(el) el.classList.add('active');
+    const nav = document.getElementById('main-nav');
+    if(page==='landing'){nav.classList.add('hidden');}else{nav.classList.remove('hidden');}
+    if(page==='menu') renderMenu();
+    if(page==='cart') renderCart();
+    lucide.createIcons();
+}
+
+let currentCat = 0;
+function showCat(i) {
+    currentCat = i;
+    document.querySelectorAll('.cat-tab').forEach((t,idx)=>{t.classList.toggle('active',idx===i);});
+    renderMenu();
+}
+
+function renderMenu() {
+    const grid = document.getElementById('menu-grid');
+    grid.innerHTML = menuData[currentCat].map((item,idx)=>`
+        <div class="bg-zinc-800 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+                <h4 class="font-semibold text-base">${item.name}</h4>
+                <p class="text-zinc-400 text-sm mt-1">${item.desc}</p>
+            </div>
+            <div class="flex items-center justify-between mt-3">
+                <span class="text-red-400 font-bold">₹${item.price}</span>
+                <button onclick="addToCart(${currentCat},${idx})" class="bg-red-700 hover:bg-red-600 text-white text-xs px-3 py-1.5 rounded-lg transition">Add to Cart</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function addToCart(cat,idx) {
+    const item = menuData[cat][idx];
+    const existing = cart.find(c=>c.name===item.name);
+    if(existing){existing.qty++;}else{cart.push({name:item.name,price:item.price,qty:1});}
+    saveCart();
+}
+
+function renderCart() {
+    const container = document.getElementById('cart-items');
+    const empty = document.getElementById('cart-empty');
+    const billing = document.getElementById('cart-billing');
+    const success = document.getElementById('order-success');
+    success.classList.add('hidden');
+    if(cart.length===0){container.innerHTML='';empty.classList.remove('hidden');billing.classList.add('hidden');return;}
+    empty.classList.add('hidden'); billing.classList.remove('hidden');
+    container.innerHTML = cart.map((item,i)=>`
+        <div class="flex items-center justify-between bg-zinc-800 rounded-lg p-3 mb-2">
+            <div><span class="font-medium">${item.name}</span><span class="text-zinc-400 text-sm ml-2">₹${item.price}</span></div>
+            <div class="flex items-center gap-2">
+                <button onclick="changeQty(${i},-1)" class="w-7 h-7 bg-zinc-700 rounded text-center leading-7">−</button>
+                <span class="w-6 text-center">${item.qty}</span>
+                <button onclick="changeQty(${i},1)" class="w-7 h-7 bg-zinc-700 rounded text-center leading-7">+</button>
+                <button onclick="removeItem(${i})" class="ml-2 text-red-400 text-sm">✕</button>
+            </div>
+        </div>
+    `).join('');
+    const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const gst = Math.round(subtotal*0.05);
+    document.getElementById('bill-subtotal').textContent='₹'+subtotal;
+    document.getElementById('bill-gst').textContent='₹'+gst;
+    document.getElementById('bill-total').textContent='₹'+(subtotal+gst);
+}
+
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);saveCart();renderCart();}
+function removeItem(i){cart.splice(i,1);saveCart();renderCart();}
+function toggleOrderField(){document.getElementById('order-detail').placeholder=document.getElementById('order-type').value==='dine'?'Table Number':'Delivery Address';}
+
+function placeOrder(){
+    const detail=document.getElementById('order-detail').value.trim();
+    if(!detail){document.getElementById('order-detail').classList.add('ring-2','ring-red-500');return;}
+    const orderId='M3-'+Math.random().toString(36).substr(2,8).toUpperCase();
+    document.getElementById('order-id-display').textContent='Order ID: '+orderId;
+    cart=[];saveCart();
+    document.getElementById('cart-items').innerHTML='';
+    document.getElementById('cart-billing').classList.add('hidden');
+    document.getElementById('cart-empty').classList.add('hidden');
+    document.getElementById('order-success').classList.remove('hidden');
+    lucide.createIcons();
+}
+
+function submitFeedback(e){
+    e.preventDefault();
+    document.getElementById('feedback-form').classList.add('hidden');
+    document.getElementById('fb-success').classList.remove('hidden');
+    lucide.createIcons();
+    setTimeout(()=>navigate('home'),2000);
+}
+
+window.addEventListener('hashchange',()=>{showPage(location.hash.slice(1)||'landing');});
+window.addEventListener('DOMContentLoaded',()=>{showPage(location.hash.slice(1)||'landing');updateBadge();lucide.createIcons();});
+
+document.getElementById('payment-method').addEventListener('change',function(){
+    document.getElementById('upi-info').classList.toggle('hidden',this.value!=='upi');
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a142be6ed6189beb',t:'MTc4Mjg4MDk0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

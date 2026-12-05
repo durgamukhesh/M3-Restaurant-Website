@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html>
+
+
+<head>
+
+
+<title>M³ Feedback</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="cart-bg"></div>
+
+
+
+
+
+<header>
+
+
+<div class="logo">
+
+M³ Feedback
+
+</div>
+
+
+
+<nav>
+
+
+<a href="home.html">
+
+Home
+
+</a>
+
+
+<a href="menu.html">
+
+Menu
+
+</a>
+
+
+
+</nav>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+<section class="feedback-box">
+
+
+
+<h1>
+
+Share Your Experience
+
+</h1>
+
+
+
+
+<p>
+
+Help us improve your luxury dining experience.
+
+</p>
+
+
+
+
+
+
+
+<input id="feedName" placeholder="Your Name">
+<label class="review-label" for="reviewDish">Review a dish (optional)</label>
+<select id="reviewDish"><option value="">Overall restaurant experience</option></select>
+
+
+
+
+
+
+
+<div class="rating">
+
+
+<h3>
+
+Rate Our Restaurant
+
+</h3>
+
+
+
+<span onclick="rate(1)">
+★
+</span>
+
+
+<span onclick="rate(2)">
+★
+</span>
+
+
+<span onclick="rate(3)">
+★
+</span>
+
+
+<span onclick="rate(4)">
+★
+</span>
+
+
+<span onclick="rate(5)">
+★
+</span>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<textarea 
+
+id="feedMessage"
+
+placeholder="Your Feedback">
+
+</textarea>
+
+
+
+
+
+
+<br><br>
+
+
+
+
+<button onclick="submitFeedback()">
+
+Submit Feedback
+
+</button>
+
+
+
+
+
+</section>
+
+<section class="published-reviews">
+  <h2>Recent Customer Reviews</h2>
+  <div id="reviewList"></div>
+</section>
+
+<button class="back-btn" onclick="goBack()">
+
+
+⬅ Back
+
+
+</button>
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+
+</html>
